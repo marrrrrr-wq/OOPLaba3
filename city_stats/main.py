@@ -1,3 +1,4 @@
+
 import os
 import time
 from analyzer import AnalysisResult, StatisticsCalculator
@@ -9,11 +10,9 @@ class ConsoleUI:
 
     @staticmethod
     def prompt_file_path() -> str:
-        """Запрашивает путь к файлу или команду выхода."""
-        return input(
-            "\nВведите путь до файла-справочника (.csv или .xml) "
-            "или 'exit' для завершения: "
-        ).strip()
+        """Запрашивает путь к файлу или '0' для выхода."""
+        print("\nВведите путь до файла-справочника (.csv или .xml) или '0' для завершения:")
+        return input("> ").strip()
 
     @staticmethod
     def print_statistics(result: AnalysisResult, elapsed_seconds: float) -> None:
@@ -61,22 +60,22 @@ class CityStatsApp:
         self.calculator = StatisticsCalculator()
 
     def run(self) -> None:
-        """Запускает главный цикл приложения до команды выхода."""
+        """Запускает главный цикл приложения до ввода '0'."""
         print("=== Анализатор справочников городов (CSV / XML) ===")
-        print("Для выхода введите 'exit' или нажмите Ctrl+C.")
+        print("Для выхода введите '0'.")
 
         while True:
             try:
                 user_input = self.ui.prompt_file_path()
             except (KeyboardInterrupt, EOFError):
-                print("\nПолучена команда завершения. Выход из программы.")
-                break
+                print("\n[Предупреждение]: Для завершения работы введите '0'.")
+                continue
 
             if not user_input:
                 print("[Ошибка]: Путь к файлу не может быть пустым.")
                 continue
 
-            if user_input.lower() == "exit":
+            if user_input == "0":
                 print("Завершение работы программы.")
                 break
 
